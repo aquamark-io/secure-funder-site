@@ -282,12 +282,15 @@
   .req-opt strong { color: var(--ink); font-weight: 600; }
   .opt-k { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; border: 1.5px solid var(--accent); color: var(--accent); font-size: 12px; font-weight: 700; background: var(--paper); }
   @media (max-width: 760px) { .req-band { padding: 32px 0 56px; } .req-list { padding: 4px 18px; } .req-list li { grid-template-columns: 30px 1fr; gap: 14px; padding: 18px 0; } .req-n { width: 28px; height: 28px; font-size: 13px; } .req-t { font-size: 17px; padding-top: 2px; } .req-opt { grid-template-columns: 24px 1fr; gap: 10px; } }
+  .top-banner { background: #4794CD; color: #fff; text-align: center; font: 600 14px/1.3 var(--sans); letter-spacing: .01em; padding: 9px 16px; }
+  .elig-note { margin-top: 20px; padding: 16px 20px; background: #EDF4FB; border-radius: 4px; color: var(--ink); font-size: 16px; line-height: 1.5; }
 </style>
 </head>
 <body>
 
 
 <header class="nav">
+  <div class="top-banner">A New Standard for Commercial Finance</div>
   <div class="wrap">
     <a class="nav-logo" href="/" aria-label="Secure Funder home"><img src="/blue-ring.png" alt=""><span>Secure Funder<sup>&trade;</sup></span></a>
     <nav class="nav-links" aria-label="Primary">
@@ -319,24 +322,20 @@
   <section class="page-head">
     <div class="rq-wrap">
       <h1>Program Requirements</h1>
+      <p class="elig-note"><strong>Don&rsquo;t meet the requirements yet?</strong> Apply now and we&rsquo;ll help you get there.</p>
     </div>
   </section>
 
   <section class="rq-block req-band">
     <div class="rq-wrap">
       <ol class="req-list">
-        <li><span class="req-n">1</span><span class="req-t">Be registered with your Secretary of State.</span></li>
+        <li><span class="req-n">1</span><span class="req-t">Registered with your Secretary of State.</span></li>
         <li><span class="req-n">2</span><span class="req-t">Have a company website.</span></li>
-        <li><span class="req-n">3</span><span class="req-t">Provide screenshot showing sign-in protection is enabled for company email (MFA, SSO, authenticator app, passkey, PIN, or biometrics).</span></li>
-        <li><span class="req-n">4</span><span class="req-t">Provide screenshot showing sign-in protection is enabled for your CRM, where sensitive documents are stored (MFA, SSO, authenticator app, passkey, PIN, or biometrics).</span></li>
-        <li><span class="req-n">5</span><span class="req-t">Require screens to lock when unattended (setting, written policy, or company instruction).</span></li>
-        <li><span class="req-n">6</span><span class="req-t">Provide your offboarding checklist to show that you have a documented process for promptly and consistently removing access when staff leave or change roles.</span></li>
-        <li><span class="req-n">7</span><div class="req-t">Document protection (choose one)
-          <div class="req-opts">
-            <div class="req-opt"><span class="opt-k">A</span><div><strong>Documents are view-only.</strong> Non-management staff can view documents but can&rsquo;t download them.</div></div>
-            <div class="req-opt"><span class="opt-k">B</span><div><strong>Documents are downloadable.</strong> Non-management staff can download documents if you use one of the <a href="/download-safeguards/">acceptable safeguards</a>.</div></div>
-          </div>
-        </div></li>
+        <li><span class="req-n">3</span><span class="req-t">Provide screenshots showing sign-in protection is enabled for company email and CRM (MFA, 2FA, SSO, authenticator app, passkey, PIN, or biometrics).</span></li>
+        <li><span class="req-n">4</span><span class="req-t">Require screens to lock when unattended (setting, written policy, or company instruction).</span></li>
+        <li><span class="req-n">5</span><span class="req-t">Your offboarding checklist to show that you have a defined process to promptly and consistently remove access when staff leave.</span></li>
+        <li><span class="req-n">6</span><span class="req-t">CRM settings. For deal-processing roles, choose one: (1) attachments are view-only or (2) allow downloads, but with safeguards. Some examples: (A) Watermark documents. Any provider is acceptable. (B) Browser controls that block access to personal email and cloud storage sites, two common ways employees transfer company files to themselves. (C) Virtual desktops that prevent files from being transferred outside the company&rsquo;s environment.</span></li>
+        <li><span class="req-n">7</span><span class="req-t">Broker submissions. If you accept broker submissions by email, a safeguard must be in place, such as: (A) Automated email intake that routes submissions directly to your CRM. (B) Automatic watermarking of attachments. (C) Browser controls that block access to personal email and cloud storage sites. If you don&rsquo;t accept submissions by email, provide your ISO guidelines confirming it.</span></li>
       </ol>
     </div>
   </section>
