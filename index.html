@@ -269,6 +269,11 @@
   .hw-t { font-family:var(--serif); font-size:20px; color:var(--ink); }
   .hw-d { font-size:16px; color:var(--text); }
   @media (max-width:760px){ .hw li { grid-template-columns:36px 1fr; } .hw-d { grid-column:2; } }
+  .why { list-style:none; margin:0; padding:0; border-top:1px solid var(--ink); }
+  .why li { display:grid; grid-template-columns:200px 1fr; gap:16px; align-items:baseline; padding:16px 0; border-bottom:1px solid var(--rule); }
+  .why-t { font-family:var(--serif); font-size:20px; color:var(--ink); }
+  .why-d { font-size:16px; color:var(--text); }
+  @media (max-width:760px){ .why li { grid-template-columns:minmax(0,1fr); gap:6px; } }
 
   .faq-list { border-top: 1px solid var(--ink); }
   .faq-item { border-bottom: 1px solid var(--rule); }
@@ -402,6 +407,23 @@
           <li>Evidence of technical requirements</li>
         </ul>
         <p class="elig-note"><strong>Don&rsquo;t meet the requirements?</strong> Join and we&rsquo;ll help you get there.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="why">
+    <div class="wrap">
+      <div>
+        <h2>Why participate</h2>
+      </div>
+      <div>
+        <ul class="why">
+          <li><span class="why-t">Independent review</span><span class="why-d">Gain an objective assessment of your existing safeguards, identify vulnerabilities and receive guidance on addressing them.</span></li>
+          <li><span class="why-t">Business protection</span><span class="why-d">Reduce the risk of internal data theft, lost business and unauthorized use of merchant information.</span></li>
+          <li><span class="why-t">Risk mitigation</span><span class="why-d">Demonstrate reasonable efforts to protect sensitive information and reduce exposure to potential legal liability.</span></li>
+          <li><span class="why-t">Industry recognition</span><span class="why-d">Distinguish your company through independently verified practices and strengthen confidence among funding partners and customers.</span></li>
+          <li><span class="why-t">Collective impact</span><span class="why-d">Membership fees support ongoing advocacy and the development of additional measures to prevent misconduct and hold bad actors accountable.</span></li>
+        </ul>
       </div>
     </div>
   </section>
