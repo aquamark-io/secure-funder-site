@@ -486,7 +486,7 @@
           t += '<tr><td class="rq">' + row.req + '</td>' + COLS.map(([k, l]) => {
             const c = row[k];
             if (!c) return '<td class="c" data-role="' + l + '"><span class="n">&mdash;</span></td>';
-            return '<td class="c" data-role="' + l + '">' + (upcoming ? '' : '<span class="y">Yes</span>') + '<div class="d">' + c.t + '</div>' + linkHtml(c.l) + '</td>';
+            return '<td class="c" data-role="' + l + '">' + '<div class="d">' + c.t + '</div>' + linkHtml(c.l) + '</td>';
           }).join('') + '</tr>';
         });
         return t + '</tbody></table>';
