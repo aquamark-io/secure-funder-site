@@ -321,6 +321,8 @@
   .grid .card.dim .n, .grid .card.dim:hover .n { color:#C3C9D1; }
   .cc-note { margin: 16px 0 0; max-width: 46em; font-size: 16px; line-height: 1.6; color: var(--muted); }
   .cc-note strong { color: var(--ink); font-weight: 600; }
+  .cc-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .cc-head-row .btn { flex: none; margin-top: 34px; }
 </style>
 </head>
 <body>
@@ -338,10 +340,13 @@
   </div>
 
   <section class="cc-head">
-    <div class="wrap">
+    <div class="wrap cc-head-row">
+      <div>
       <p class="eyebrow">Compliance Center</p>
       <h1>State-level regulation</h1>
       <p class="cc-note">A public resource for brokers and providers in commercial finance.<br>State compliance not currently part of certification framework.</p>
+      </div>
+      <a class="btn" href="https://statemortgageregistry.com/Public/RequestAccount.aspx" target="_blank" rel="noopener">Create NMLS account</a>
     </div>
   </section>
   <main class="page wrap">
