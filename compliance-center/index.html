@@ -321,6 +321,12 @@
   .grid .card.dim .n, .grid .card.dim:hover .n { color:#C3C9D1; }
   .cc-note { margin: 16px 0 0; max-width: 46em; font-size: 16px; line-height: 1.6; color: var(--muted); }
   .cc-note strong { color: var(--ink); font-weight: 600; }
+  .prod-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:18px 0 16px; border-top:1px solid var(--ink); }
+  .prod-filter .pf-l { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
+  .prod-filter button { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; color:var(--text); cursor:pointer; line-height:1.3; }
+  .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
+  .prod-filter button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
+  .prod-filter + .state-legend { border-top:1px solid var(--rule); }
   .cc-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
   .cc-head-row .btn { flex: none; margin-top: 34px; }
   .cc-head-row .btn { background: #2F6DB5; border-color: #2F6DB5; }
@@ -353,6 +359,7 @@
   </section>
   <main class="page wrap">
 
+    <div class="prod-filter" id="prodf" role="group" aria-label="Filter by product"></div>
     <div class="state-legend" id="legend" aria-label="State status key"></div>
 
     <p class="status" id="status"></p>
@@ -433,7 +440,10 @@
       const body = document.getElementById('dlg-body');
       const cards = document.querySelectorAll('.card');
       let lastFocus = null;
-      const prods = () => [];
+      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'Asset-based lending'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment financing']];
+      let product = null;
+      const prods = () => product ? [product] : [];
+      const hasProd = s => !product || (s && (s.products || []).includes(product));
       const joinN = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' and ' + arr.slice(-1) : arr[0];
       const LEGEND = [['active', 'Active'], ['upcoming', 'Upcoming'], ['active-upcoming', 'Active + Upcoming']];
       function statusOf(s) {
@@ -451,7 +461,7 @@
           const which = statusOf(s);
           c.className = c.className.replace(/\bstatus-\S+/g, '').trim();
           c.classList.add('status-' + which);
-          if (which !== 'none') { seen.add(which); counts[which] = (counts[which] || 0) + 1; }
+          if (which !== 'none' && hasProd(s)) { seen.add(which); counts[which] = (counts[which] || 0) + 1; }
           c.disabled = which === 'none';
           c.setAttribute('aria-disabled', which === 'none' ? 'true' : 'false');
         });
@@ -462,12 +472,17 @@
           lg.querySelectorAll('button.legend-item').forEach(b => b.addEventListener('click', () => applyFilter(filter === b.dataset.filter ? null : b.dataset.filter)));
           lg.querySelector('.legend-clear').addEventListener('click', () => applyFilter(null));
         }
+        const pf = document.getElementById('prodf');
+        if (pf) {
+          pf.innerHTML = '<span class="pf-l">Product</span>' + [[null, 'All']].concat(PRODUCTS).map(([k, t]) => '<button type="button" data-p="' + (k || '') + '" aria-pressed="' + (product === k) + '"' + (product === k ? ' class="on"' : '') + '>' + t + '</button>').join('');
+          pf.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { product = b.dataset.p || null; paint(); }));
+        }
         applyFilter(filter);
       }
       let filter = null;
       function applyFilter(k) {
         filter = k;
-        cards.forEach(c => c.classList.toggle('dim', !!k && !c.classList.contains('status-' + k)));
+        cards.forEach(c => c.classList.toggle('dim', (!!k && !c.classList.contains('status-' + k)) || (!!product && !c.classList.contains('status-none') && !hasProd(DATA[c.dataset.state]))));
         const lg = document.getElementById('legend');
         if (!lg) return;
         lg.classList.toggle('filtering', !!k);
@@ -517,7 +532,7 @@
         h += '</div></div>';
         if (!s) return h + '<p class="sum">No state-specific law for commercial financing.</p>';
         const ctx = { ps };
-        const notes = []; // Product-specific notes are hidden without product filtering.
+        const notes = []; // Product-specific notes are hidden.
         if (notes.length) h += '<p class="covers">' + notes.join(' ') + '</p>';
 
         const anyNow = s.now.some(row => row.broker || row.provider);
