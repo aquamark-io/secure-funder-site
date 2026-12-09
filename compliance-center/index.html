@@ -327,6 +327,8 @@
   .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
   .prod-filter button.on { background:var(--ink); border-color:var(--ink); color:#fff; }
   .prod-filter + .state-legend { border-top:1px solid var(--rule); }
+  .cc-head .state-legend { flex-direction:row; flex-wrap:wrap; gap:10px 28px; border:0; padding:0; margin:22px 0 0; }
+  .prod-filter { margin-bottom:12px; border-bottom:1px solid var(--rule); }
   .cc-head-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
   .cc-head-row .btn { flex: none; margin-top: 34px; }
   .cc-head-row .btn { background: #2F6DB5; border-color: #2F6DB5; }
@@ -353,6 +355,7 @@
       <p class="eyebrow">Compliance Center</p>
       <h1>State-level regulation</h1>
       <p class="cc-note">A public resource for brokers and providers in commercial finance.<br>State compliance not currently part of certification framework.</p>
+      <div class="state-legend" id="legend" aria-label="State status key"></div>
       </div>
       <a class="btn" href="https://statemortgageregistry.com/Public/RequestAccount.aspx" target="_blank" rel="noopener">Create NMLS account</a>
     </div>
@@ -360,7 +363,6 @@
   <main class="page wrap">
 
     <div class="prod-filter" id="prodf" role="group" aria-label="Filter by product"></div>
-    <div class="state-legend" id="legend" aria-label="State status key"></div>
 
     <p class="status" id="status"></p>
 
