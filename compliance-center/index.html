@@ -321,7 +321,7 @@
   .grid .card.dim .n, .grid .card.dim:hover .n { color:#C3C9D1; }
   .cc-note { margin: 16px 0 0; max-width: 46em; font-size: 16px; line-height: 1.6; color: var(--muted); }
   .cc-note strong { color: var(--ink); font-weight: 600; }
-  .prod-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:16px 0 16px; border-top:1px solid var(--rule); }
+  .prod-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:14px 18px; background:#F6F7F9; border-top:1px solid var(--rule); }
   .prod-filter label { display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--text); cursor:pointer; margin-right:18px; }
   .prod-filter label:hover { color:var(--ink); }
   .prod-filter input { width:15px; height:15px; margin:0; accent-color:var(--ink); cursor:pointer; }
@@ -445,7 +445,7 @@
       const body = document.getElementById('dlg-body');
       const cards = document.querySelectorAll('.card');
       let lastFocus = null;
-      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'ABL'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment financing']];
+      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'ABL'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment']];
       let sel = [];
       const prods = () => sel;
       const hasProd = s => !sel.length || (s && sel.some(p => (s.products || []).includes(p)));
