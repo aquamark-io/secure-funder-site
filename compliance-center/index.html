@@ -96,7 +96,7 @@
       .cc-head, main.page, .overlay { display: none !important; }
     }
 
-  .cc-head { padding: 40px 0 44px; }
+  .cc-head { padding: 40px 0 24px; }
   .eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 14px; }
   .cc-head h1 { font-size: clamp(32px, 3.6vw, 46px); line-height: 1.12; letter-spacing: -0.015em; font-weight: 400; max-width: 26em; }
   .mbr { display: none; }
@@ -321,7 +321,10 @@
   .grid .card.dim .n, .grid .card.dim:hover .n { color:#C3C9D1; }
   .cc-note { margin: 16px 0 0; max-width: 46em; font-size: 16px; line-height: 1.6; color: var(--muted); }
   .cc-note strong { color: var(--ink); font-weight: 600; }
-  .prod-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:18px 0 16px; border-top:1px solid var(--ink); }
+  .prod-filter { display:flex; flex-wrap:wrap; align-items:center; gap:8px; padding:16px 0 16px; border-top:1px solid var(--rule); }
+  .prod-filter label { display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--text); cursor:pointer; margin-right:18px; }
+  .prod-filter label:hover { color:var(--ink); }
+  .prod-filter input { width:15px; height:15px; margin:0; accent-color:var(--ink); cursor:pointer; }
   .prod-filter .pf-l { font-size:13px; font-weight:600; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-right:8px; }
   .prod-filter button { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; color:var(--text); cursor:pointer; line-height:1.3; }
   .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
@@ -443,9 +446,14 @@
       const cards = document.querySelectorAll('.card');
       let lastFocus = null;
       const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'Asset-based lending'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment financing']];
-      let product = null;
-      const prods = () => product ? [product] : [];
-      const hasProd = s => !product || (s && (s.products || []).includes(product));
+      let sel = [];
+      const prods = () => sel;
+      const hasProd = s => !sel.length || (s && sel.some(p => (s.products || []).includes(p)));
+      const prodStatus = s => {
+        if (!sel.length || !s || !s.pstatus) return null;
+        const cov = sel.filter(p => (s.products || []).includes(p));
+        return cov.length && cov.every(p => s.pstatus[p]) ? s.pstatus[cov[0]] : null;
+      };
       const joinN = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' and ' + arr.slice(-1) : arr[0];
       const LEGEND = [['active', 'Active'], ['upcoming', 'Upcoming'], ['active-upcoming', 'Active + Upcoming']];
       function statusOf(s) {
@@ -460,7 +468,7 @@
         const counts = {};
         cards.forEach(c => {
           const s = DATA[c.dataset.state];
-          const which = (product && s && s.pstatus && s.pstatus[product]) || statusOf(s);
+          const which = prodStatus(s) || statusOf(s);
           c.className = c.className.replace(/\bstatus-\S+/g, '').trim();
           c.classList.add('status-' + which);
           if (which !== 'none' && hasProd(s)) { seen.add(which); counts[which] = (counts[which] || 0) + 1; }
@@ -476,15 +484,15 @@
         }
         const pf = document.getElementById('prodf');
         if (pf) {
-          pf.innerHTML = '<span class="pf-l">Product</span>' + [[null, 'All']].concat(PRODUCTS).map(([k, t]) => '<button type="button" data-p="' + (k || '') + '" aria-pressed="' + (product === k) + '"' + (product === k ? ' class="on"' : '') + '>' + t + '</button>').join('');
-          pf.querySelectorAll('button').forEach(b => b.addEventListener('click', () => { product = b.dataset.p || null; paint(); }));
+          pf.innerHTML = '<span class="pf-l">Product</span>' + PRODUCTS.map(([k, t]) => '<label><input type="checkbox" value="' + k + '"' + (sel.includes(k) ? ' checked' : '') + '>' + t + '</label>').join('');
+          pf.querySelectorAll('input').forEach(b => b.addEventListener('change', () => { sel = [...pf.querySelectorAll('input:checked')].map(i => i.value); paint(); }));
         }
         applyFilter(filter);
       }
       let filter = null;
       function applyFilter(k) {
         filter = k;
-        cards.forEach(c => c.classList.toggle('dim', (!!k && !c.classList.contains('status-' + k)) || (!!product && !c.classList.contains('status-none') && !hasProd(DATA[c.dataset.state]))));
+        cards.forEach(c => c.classList.toggle('dim', (!!k && !c.classList.contains('status-' + k)) || (sel.length > 0 && !c.classList.contains('status-none') && !hasProd(DATA[c.dataset.state]))));
         const lg = document.getElementById('legend');
         if (!lg) return;
         lg.classList.toggle('filtering', !!k);
