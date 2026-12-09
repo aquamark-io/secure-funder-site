@@ -325,6 +325,7 @@
   .prod-filter label { display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--text); cursor:pointer; margin-right:18px; }
   .prod-filter label:hover { color:var(--ink); }
   .prod-filter input { width:15px; height:15px; margin:0; accent-color:var(--ink); cursor:pointer; }
+  .prod-filter .pf-sep { width:1px; height:20px; background:var(--rule); margin:0 22px 0 6px; }
   .prod-filter .pf-l { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); margin-right:8px; }
   .prod-filter button { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; color:var(--text); cursor:pointer; line-height:1.3; }
   .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
@@ -365,7 +366,7 @@
   </section>
   <main class="page wrap">
 
-    <div class="prod-filter" id="prodf" role="group" aria-label="Filter by product"></div>
+    <div class="prod-filter" id="prodf" role="group" aria-label="Filter by product and role"></div>
 
     <p class="status" id="status"></p>
 
@@ -457,6 +458,19 @@
         cov.forEach(p => (s.pstatus[p] || statusOf(s)).split('-').forEach(x => parts.add(x)));
         return ['active', 'upcoming'].filter(x => parts.has(x)).join('-') || null;
       };
+      let roleSel = [];
+      const ROLES = [['broker', 'Broker'], ['provider', 'Provider']];
+      const roleStatus = s => {
+        const has = rows => (rows || []).some(row => roleSel.some(r => row[r]));
+        return [has(s.now) && 'active', s.upcoming && has(s.upcoming.rows) && 'upcoming'].filter(Boolean).join('-');
+      };
+      const visibleStatus = s => {
+        let which = prodStatus(s) || statusOf(s);
+        if (which === 'none' || !roleSel.length) return which;
+        const rs = roleStatus(s).split('-');
+        return ['active', 'upcoming'].filter(x => which.split('-').includes(x) && rs.includes(x)).join('-');
+      };
+      const matches = s => hasProd(s) && visibleStatus(s) !== '';
       const joinN = arr => arr.length > 1 ? arr.slice(0, -1).join(', ') + ' and ' + arr.slice(-1) : arr[0];
       const LEGEND = [['active', 'Active'], ['upcoming', 'Upcoming'], ['active-upcoming', 'Active + Upcoming']];
       function statusOf(s) {
@@ -471,10 +485,11 @@
         const counts = {};
         cards.forEach(c => {
           const s = DATA[c.dataset.state];
-          const which = prodStatus(s) || statusOf(s);
+          const vis = visibleStatus(s);
+          const which = vis || prodStatus(s) || statusOf(s);
           c.className = c.className.replace(/\bstatus-\S+/g, '').trim();
           c.classList.add('status-' + which);
-          if (which !== 'none' && hasProd(s)) { seen.add(which); counts[which] = (counts[which] || 0) + 1; }
+          if (which !== 'none' && matches(s)) { seen.add(which); counts[which] = (counts[which] || 0) + 1; }
           c.disabled = which === 'none';
           c.setAttribute('aria-disabled', which === 'none' ? 'true' : 'false');
         });
@@ -487,15 +502,21 @@
         }
         const pf = document.getElementById('prodf');
         if (pf) {
-          pf.innerHTML = '<span class="pf-l">Product</span>' + PRODUCTS.map(([k, t]) => '<label><input type="checkbox" value="' + k + '"' + (sel.includes(k) ? ' checked' : '') + '>' + t + '</label>').join('');
-          pf.querySelectorAll('input').forEach(b => b.addEventListener('change', () => { sel = [...pf.querySelectorAll('input:checked')].map(i => i.value); paint(); }));
+          const box = (k, t, on, g) => '<label><input type="checkbox" data-g="' + g + '" value="' + k + '"' + (on ? ' checked' : '') + '>' + t + '</label>';
+          pf.innerHTML = '<span class="pf-l">Product</span>' + PRODUCTS.map(([k, t]) => box(k, t, sel.includes(k), 'p')).join('') +
+            '<span class="pf-sep"></span><span class="pf-l">Role</span>' + ROLES.map(([k, t]) => box(k, t, roleSel.includes(k), 'r')).join('');
+          pf.querySelectorAll('input').forEach(b => b.addEventListener('change', () => {
+            sel = [...pf.querySelectorAll('input[data-g="p"]:checked')].map(i => i.value);
+            roleSel = [...pf.querySelectorAll('input[data-g="r"]:checked')].map(i => i.value);
+            paint();
+          }));
         }
         applyFilter(filter);
       }
       let filter = null;
       function applyFilter(k) {
         filter = k;
-        cards.forEach(c => c.classList.toggle('dim', (!!k && !c.classList.contains('status-' + k)) || (sel.length > 0 && !c.classList.contains('status-none') && !hasProd(DATA[c.dataset.state]))));
+        cards.forEach(c => c.classList.toggle('dim', (!!k && !c.classList.contains('status-' + k)) || ((sel.length > 0 || roleSel.length > 0) && !c.classList.contains('status-none') && !matches(DATA[c.dataset.state]))));
         const lg = document.getElementById('legend');
         if (!lg) return;
         lg.classList.toggle('filtering', !!k);
