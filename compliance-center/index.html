@@ -325,7 +325,9 @@
   .prod-filter label { display:inline-flex; align-items:center; gap:7px; font-size:14px; color:var(--text); cursor:pointer; margin-right:18px; }
   .prod-filter label:hover { color:var(--ink); }
   .prod-filter input { width:15px; height:15px; margin:0; accent-color:var(--ink); cursor:pointer; }
-  .prod-filter .pf-sep { width:1px; height:20px; background:var(--rule); margin:0 22px 0 6px; }
+  .prod-filter { flex-direction:column; align-items:flex-start; gap:10px; }
+  .prod-filter .pf-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .prod-filter .pf-l { min-width:84px; }
   .prod-filter .pf-l { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); margin-right:8px; }
   .prod-filter button { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; color:var(--text); cursor:pointer; line-height:1.3; }
   .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
@@ -503,8 +505,8 @@
         const pf = document.getElementById('prodf');
         if (pf) {
           const box = (k, t, on, g) => '<label><input type="checkbox" data-g="' + g + '" value="' + k + '"' + (on ? ' checked' : '') + '>' + t + '</label>';
-          pf.innerHTML = '<span class="pf-l">Product</span>' + PRODUCTS.map(([k, t]) => box(k, t, sel.includes(k), 'p')).join('') +
-            '<span class="pf-sep"></span><span class="pf-l">Role</span>' + ROLES.map(([k, t]) => box(k, t, roleSel.includes(k), 'r')).join('');
+          pf.innerHTML = '<div class="pf-row"><span class="pf-l">Product</span>' + PRODUCTS.map(([k, t]) => box(k, t, sel.includes(k), 'p')).join('') + '</div>' +
+            '<div class="pf-row"><span class="pf-l">Role</span>' + ROLES.map(([k, t]) => box(k, t, roleSel.includes(k), 'r')).join('') + '</div>';
           pf.querySelectorAll('input').forEach(b => b.addEventListener('change', () => {
             sel = [...pf.querySelectorAll('input[data-g="p"]:checked')].map(i => i.value);
             roleSel = [...pf.querySelectorAll('input[data-g="r"]:checked')].map(i => i.value);
