@@ -445,7 +445,7 @@
       const body = document.getElementById('dlg-body');
       const cards = document.querySelectorAll('.card');
       let lastFocus = null;
-      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'Asset-based lending'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment financing']];
+      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'ABL'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment financing']];
       let sel = [];
       const prods = () => sel;
       const hasProd = s => !sel.length || (s && sel.some(p => (s.products || []).includes(p)));
