@@ -52,6 +52,9 @@
   .nav-links a { color: var(--ink); }
   .nav-links a:hover { color: var(--link); text-decoration: none; }
   .nav-actions { display: flex; align-items: center; gap: 12px; }
+  .nav-quick { gap: 26px; font-size: 14px; }
+  .nav-quick a { color: #7A8291; }
+  .nav-quick a:hover { color: var(--ink); text-decoration: none; }
   .nav-toggle { display: none; background: none; border: 1px solid var(--rule); font: 600 14px var(--sans); color: var(--ink); padding: 8px 12px; cursor: pointer; }
   .mobile-menu { display: none; border-top: 1px solid var(--rule); }
   .mobile-menu a { display: block; padding: 14px 32px; border-bottom: 1px solid var(--rule); color: var(--ink); }
@@ -347,6 +350,12 @@
 <header class="nav">
   <div class="wrap">
     <a class="nav-logo" href="/" aria-label="Secure Funder home"><img src="/blue-ring.png" alt=""><span>Secure Funder<sup>&trade;</sup></span></a>
+    <nav class="nav-links nav-quick" aria-label="Quick links">
+      <a href="https://statemortgageregistry.com/Public/RequestAccount.aspx" target="_blank" rel="noopener">Create NMLS Account</a>
+      <a href="/program-guidelines/">Get Certified</a>
+      <a href="/contact/">Contact</a>
+      <a href="/">Home</a>
+    </nav>
   </div>
 </header>
 
@@ -364,7 +373,6 @@
       <p class="cc-note">A public resource for brokers and providers in commercial finance.<br>State compliance not currently part of certification framework.</p>
       <div class="state-legend" id="legend" aria-label="State status key"></div>
       </div>
-      <a class="btn" href="https://statemortgageregistry.com/Public/RequestAccount.aspx" target="_blank" rel="noopener">Create NMLS account</a>
     </div>
   </section>
   <main class="page wrap">
