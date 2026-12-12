@@ -328,6 +328,7 @@
   .prod-filter { flex-direction:column; align-items:flex-start; gap:10px; }
   .prod-filter .pf-row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   .prod-filter .pf-l { min-width:84px; }
+  .prod-filter .pf-l + label { min-width:72px; } /* first box in each row the same width, so Factoring and Provider line up */
   .prod-filter .pf-l { font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--ink); margin-right:8px; }
   .prod-filter button { background:#fff; border:1px solid var(--rule); border-radius:999px; padding:6px 14px; font:inherit; font-size:14px; color:var(--text); cursor:pointer; line-height:1.3; }
   .prod-filter button:hover { border-color:var(--ink); color:var(--ink); }
@@ -448,7 +449,7 @@
       const body = document.getElementById('dlg-body');
       const cards = document.querySelectorAll('.card');
       let lastFocus = null;
-      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'ABL'], ['loans', 'Loans'], ['loc', 'Lines of credit'], ['equip', 'Equipment']];
+      const PRODUCTS = [['mca', 'MCA'], ['factoring', 'Factoring'], ['abl', 'ABL'], ['loans', 'Loans'], ['loc', 'LOC'], ['equip', 'Equipment']];
       let sel = [];
       const prods = () => sel;
       const hasProd = s => !sel.length || (s && sel.some(p => (s.products || []).includes(p)));
