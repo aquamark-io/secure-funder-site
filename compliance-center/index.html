@@ -527,6 +527,12 @@
       }
 
       const linkHtml = l => l.length ? '<div class="rlinks">' + l.map(([t, u]) => '<a href="' + u + '"' + (u.startsWith('http') ? ' target="_blank" rel="noopener"' : '') + '>' + t + '</a>').join('') + '</div>' : '';
+      // Any requirement that goes through NMLS gets "Create NMLS account", listed after its other links.
+      const NMLS_URL = 'https://statemortgageregistry.com/Public/RequestAccount.aspx';
+      const withNmls = c => {
+        const rest = c.l.filter(([, u]) => u !== NMLS_URL);
+        return rest.length < c.l.length || /\bNMLS\b/.test(c.t) ? rest.concat([['Create NMLS account', NMLS_URL]]) : c.l;
+      };
       const COLS = [['broker', 'Broker'], ['provider', 'Provider']];
       const ORDER = ['Licensing', 'Registration', 'Disclosure', 'Conduct'];
 
@@ -544,7 +550,7 @@
           t += '<tr><td class="rq">' + row.req + '</td>' + COLS.map(([k, l]) => {
             const c = row[k];
             if (!c) return '<td class="c" data-role="' + l + '"><span class="n">&mdash;</span></td>';
-            return '<td class="c" data-role="' + l + '">' + '<div class="d">' + c.t + '</div>' + linkHtml(c.l) + '</td>';
+            return '<td class="c" data-role="' + l + '">' + '<div class="d">' + c.t + '</div>' + linkHtml(withNmls(c)) + '</td>';
           }).join('') + '</tr>';
         });
         return t + '</tbody></table>';
