@@ -143,7 +143,7 @@
   .site-foot .fob { --fob-rule: rgba(255,255,255,0.15); margin-top: 48px; }
   .site-foot .fob-title { margin: 0 0 6px; font-family: inherit; font-size: 17px; font-weight: 700; color: #fff; }
   .site-foot .fob-sub { margin: 0; max-width: none; font-size: 14px; color: #A9B4C2; }
-  .fob-row { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); border-top: 1px solid var(--fob-rule); border-bottom: 1px solid var(--fob-rule); }
+  .fob-row { list-style: none; padding: 0; margin: 24px 0 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 1px solid var(--fob-rule); border-bottom: 1px solid var(--fob-rule); }
   .fob-row li { margin: 0; padding: 0; }
   .fob-row li + li { border-left: 1px solid var(--fob-rule); }
   .fob-row a { display: flex !important; align-items: center; justify-content: center; height: 100px; padding: 16px !important; text-decoration: none; }
@@ -156,6 +156,7 @@
     .fob-row li + li { border-left: 0; }
     .fob-row li:nth-child(even) { border-left: 1px solid var(--fob-rule); }
     .fob-row li:nth-child(n+3) { border-top: 1px solid var(--fob-rule); }
+    .fob-row li:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .fob-row a { height: 80px; padding: 12px 8px !important; }
     .fob-row .fob-full { height: 20px; }
     .fob-row .fob-badge { width: 56px; height: 56px; }
@@ -474,6 +475,7 @@
         <a href="/publications/">Publications</a>
         <a href="/#press">Press &amp; Media</a>
         <a href="https://securebroker.org" target="_blank" rel="noopener noreferrer">Secure Broker&trade;</a>
+        <a href="https://securevendor.org" target="_blank" rel="noopener noreferrer">Secure Vendor&trade;</a>
       </div>
       <div class="foot-col">
         <h4>Contact</h4>
@@ -489,6 +491,7 @@
         <li><a href="https://aquamark.io" target="_blank" rel="noopener noreferrer" aria-label="Aquamark homepage"><img class="fob-full" src="/family-of-brands/aquamark.png" alt="Aquamark"></a></li>
         <li><a href="https://securebroker.org" target="_blank" rel="noopener noreferrer" aria-label="Secure Broker homepage"><img class="fob-badge" src="/family-of-brands/broker-badge-2027-white.png" alt="Secure Broker certified badge"></a></li>
         <li><a href="https://securefunder.org" target="_blank" rel="noopener noreferrer" aria-label="Secure Funder homepage"><img class="fob-badge" src="/family-of-brands/funder-badge-2027-white.png" alt="Secure Funder certified badge"></a></li>
+        <li><a href="https://securevendor.org" target="_blank" rel="noopener noreferrer" aria-label="Secure Vendor homepage"><img class="fob-badge" src="/family-of-brands/vendor-badge-2027-white.png" alt="Secure Vendor certified badge"></a></li>
         <li><a href="https://joinfindex.com" target="_blank" rel="noopener noreferrer" aria-label="FinDex homepage"><span class="fob-findex">FinDex</span></a></li>
       </ul>
     </section>
