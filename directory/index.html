@@ -1100,8 +1100,25 @@
 
   <main>
 
+    <!-- Charter Members -->
+    <section id="sectionCharter">
+      <div class="container">
+        <div class="section-header reveal">
+          <h2 class="section-title" style="display:flex;align-items:center;gap:10px;">
+            Charter Members
+          </h2>
+        </div>
+        <div class="registry-card">
+          <div class="empty-state" data-empty="true">
+            <p>No charter members yet.</p>
+          </div>
+          <div class="logo-grid" id="gridCharter" aria-label="Charter members grid"></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Certified Members -->
-    <section id="sectionCertified">
+    <section class="section-alt" id="sectionCertified">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title" style="display:flex;align-items:center;gap:10px;">
@@ -1118,7 +1135,7 @@
     </section>
 
     <!-- Pending Review -->
-    <section class="section-alt" id="sectionPending">
+    <section id="sectionPending">
       <div class="container">
         <div class="section-header reveal">
           <h2 class="section-title" style="display:flex;align-items:center;gap:10px;">
@@ -1255,6 +1272,8 @@
       gridCertified:  document.getElementById('gridCertified'),
       gridPending: document.getElementById('gridPending'),
       sectionCertified: document.getElementById('sectionCertified'),
+      gridCharter:      document.getElementById('gridCharter'),
+      sectionCharter:   document.getElementById('sectionCharter'),
       sectionPending: document.getElementById('sectionPending')
     };
 
@@ -1298,7 +1317,7 @@
       if (member.charter) {
         const badge = document.createElement('div');
         badge.className = 'charter-badge';
-        badge.textContent = member.status === 'Certified' ? 'Charter Member' : 'Charter Applicant';
+        badge.textContent = member.status === 'Certified' ? 'Certified' : 'Pending Review';
         card.appendChild(badge);
       }
 
@@ -1330,9 +1349,12 @@
     function renderDirectory() {
       const filtered = MEMBERS.filter(matchesQuery);
 
-      const certified = filtered.filter(m => m.status === 'Certified');
-      const pending = filtered.filter(m => m.status !== 'Certified');
+      // Charter members have their own section, whatever their status.
+      const charter = filtered.filter(m => m.charter);
+      const certified = filtered.filter(m => !m.charter && m.status === 'Certified');
+      const pending = filtered.filter(m => !m.charter && m.status !== 'Certified');
 
+      renderSection(els.gridCharter, els.sectionCharter, charter);
       renderSection(els.gridCertified, els.sectionCertified, certified);
       renderSection(els.gridPending, els.sectionPending, pending);
 
